@@ -26,7 +26,7 @@ is collected, where it goes, or how long it's kept, update `privacy.html` (and `
 - Company: Rose V LLC, doing business as Ari's Closet · support@ariscloset.app · P.O. Box 421, Antioch, TN 37011.
 - Work on a git branch; the owner reviews, merges and publishes.
 
-## App data practices (keep in sync with the app — last checked 2026-10-31, app 1.3.8)
+## App data practices (keep in sync with the app — last checked 2026-12-12, app 1.3.9)
 
 Each line says what the app actually does; `privacy.html` must match.
 
@@ -43,7 +43,7 @@ Each line says what the app actually does; `privacy.html` must match.
 - **Retention:**
   - Deleted items → Recently Deleted for 7 days, then permanently deleted (row + photos) by a daily server job (KAN-198).
   - Deleted trips → restorable for 30 days, then permanently deleted by the same job.
-  - AI Stylist: current suggestions kept until regenerated (which replaces them); checked-off suggestions permanently deleted 90 days after being checked off (KAN-198).
+  - AI Stylist: current suggestions kept until regenerated (which replaces them); checked-off suggestions permanently deleted 30 days after being checked off (KAN-215, 2026-12-12; was 90 under KAN-198). Same 30 days as the app's Recently Dismissed screen.
   - Account deletion removes everything immediately (rows + all photos).
   - Supabase Pro keeps daily database backups for ~7 days.
 - **In-app consent popup** (app `components/AiConsentModal.js`, strings `common.aiConsent.*`) summarizes the AI + background-removal lines above — keep its wording consistent with `privacy.html` (updated for app 1.3.9, KAN-200).
