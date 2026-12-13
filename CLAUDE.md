@@ -26,7 +26,7 @@ is collected, where it goes, or how long it's kept, update `privacy.html` (and `
 - Company: Rose V LLC, doing business as Ari's Closet · support@ariscloset.app · P.O. Box 421, Antioch, TN 37011.
 - Work on a git branch; the owner reviews, merges and publishes.
 
-## App data practices (keep in sync with the app — last checked 2026-12-12, app 1.3.9)
+## App data practices (keep in sync with the app — last checked 2026-12-13, app 1.4.0)
 
 Each line says what the app actually does; `privacy.html` must match.
 
@@ -37,7 +37,8 @@ Each line says what the app actually does; `privacy.html` must match.
 - **Quick Outfit mode** creates outfits on the phone without Anthropic.
 - **Open-Meteo** (weather): the phone's location for Home outfits and Calendar outfit ideas; the typed trip destination + dates for trip weather. Called straight from the phone (it sees the IP). Not stored in the account; the destination's coordinates are saved on the trip. Planned: a paid plan behind our own server (KAN-196).
 - **ipgeolocation.io:** IP at sign-up only, to block unavailable US states. Not stored; a blocked sign-up logs only the state code.
-- **RevenueCat / Apple:** subscriptions; we never see card details.
+- **RevenueCat / Apple:** subscriptions; we never see card details. Our server keeps a copy of whether Premium is active + when it ends (`entitlements`, KAN-179, app 1.4.0), to apply the free-plan limits.
+- **Time zone + free-plan usage counts (KAN-179, app 1.4.0):** the phone's IANA time zone (e.g. `America/Chicago`) is saved on the profile so daily/monthly free limits reset at the user's midnight — a zone name, not a location. The server counts uses of limited features (outfit suggestions, AI swaps, AI photo tagging, trips); only the current day's/month's count is kept (replaced each period). Deleted with the account.
 - **Notifications:** reminders (trip departure, packing reminder, lent items) are scheduled ON the phone — no push token is collected.
 - **Typed requests are stored:** a trip day's request + the AI's reason + tweaks are saved with that day's outfit; Home's request stays on the phone for that day only.
 - **Retention:**
