@@ -12,6 +12,7 @@ is collected, where it goes, or how long it's kept, update `privacy.html` (and `
 - `index.html` — home / marketing
 - `privacy.html` — Privacy Policy (Termly-based; "Last updated" date at the top — change it on every edit)
 - `terms.html` — Terms & Conditions
+- `es/privacidad.html`, `es/terminos.html` — Spanish Privacy Policy and Terms (KAN-238). The app opens these when its language is Español (Help & Support, AI consent popup). Pages in `es/` link to site pages with `../`.
 - `faq.html`, `press.html`, `contact.html`
 - `reset.html`, `verify.html` — Supabase auth email landing pages (password reset, email verification)
 
@@ -25,6 +26,7 @@ is collected, where it goes, or how long it's kept, update `privacy.html` (and `
 - **No free trial.** Never mention a free trial anywhere (Premium is $4.99/mo or $39.99/yr).
 - Company: Rose V LLC, doing business as Ari's Closet · support@ariscloset.app · P.O. Box 421, Antioch, TN 37011.
 - Work on a git branch; the owner reviews, merges and publishes.
+- **Privacy / Terms in BOTH languages (KAN-238, 2026-12-26):** every change to `privacy.html` or `terms.html` is made in `es/privacidad.html` / `es/terminos.html` in the same piece of work (same structure, same legal meaning, same "Last updated" / "Última actualización" date). The English page is the reference version (the Spanish pages say so). Legal wording in Spanish gets a native-speaker review before publishing. Each of the four pages has the English ⇄ Español switch at the top and `hreflang` alternates (en, es, x-default = English) — keep them when editing.
 
 ## App data practices (keep in sync with the app — last checked 2026-12-23, app 1.4.2)
 
