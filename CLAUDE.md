@@ -26,7 +26,7 @@ is collected, where it goes, or how long it's kept, update `privacy.html` (and `
 - Company: Rose V LLC, doing business as Ari's Closet · support@ariscloset.app · P.O. Box 421, Antioch, TN 37011.
 - Work on a git branch; the owner reviews, merges and publishes.
 
-## App data practices (keep in sync with the app — last checked 2026-12-23, app 1.4.2)
+## App data practices (keep in sync with the app — last checked 2026-12-27, app 1.4.3)
 
 Each line says what the app actually does; `privacy.html` must match.
 
@@ -41,6 +41,7 @@ Each line says what the app actually does; `privacy.html` must match.
 - **RevenueCat / Apple:** subscriptions; we never see card details. Our server keeps a copy of whether Premium is active + when it ends (`entitlements`, KAN-179, app 1.4.0), to apply the free-plan limits.
 - **Time zone + free-plan usage counts (KAN-179, app 1.4.0):** the phone's IANA time zone (e.g. `America/Chicago`) is saved on the profile so daily/monthly free limits reset at the user's midnight — a zone name, not a location. The server counts uses of limited features (outfit suggestions, AI swaps, AI photo tagging, trips); only the current day's/month's count is kept (replaced each period). Deleted with the account.
 - **Notifications:** reminders (trip departure, packing reminder, lent items) are scheduled ON the phone — no push token is collected.
+- **"Should I Buy It?" (KAN-201, app 1.4.3, Premium):** a ~1,024 px photo of a store item or whole outfit + the user's question (typed or a chip) + wardrobe details go to Anthropic (with AI consent). The photo (Supabase Storage `<uid>/shouldbuy/`), question and AI answer are saved in `should_buy_entries` and deleted after 7 days (app on Profile open + the daily purge job); a local reminder fires the day before. "I bought it" turns the photo into a normal wardrobe item; a whole-outfit photo saved to Favorites is kept until removed. The prompt tells the AI to ignore people in the photo.
 - **Typed requests are stored:** a trip day's request + the AI's reason + tweaks are saved with that day's outfit; Home's request stays on the phone for that day only.
 - **Retention:**
   - Deleted items → Recently Deleted for 7 days, then permanently deleted (row + photos) by a daily server job (KAN-198).
